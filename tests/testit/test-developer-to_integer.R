@@ -336,7 +336,7 @@ assert("to_integer() maintains column spending_time for AHR designs", {
 
   ("spending_time" %in% colnames(x$bound))
   ("spending_time" %in% colnames(xint$bound))
-  (x$bound$spending_time == x$bound$spending_time)
+  (x$bound$spending_time == xint$bound$spending_time)
 
   ("Spending time" %in% colnames(summary(x, display_spending_time = TRUE)))
   ("Spending time" %in% colnames(summary(xint, display_spending_time = TRUE)))
