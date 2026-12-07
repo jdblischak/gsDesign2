@@ -340,4 +340,7 @@ assert("to_integer() maintains column spending_time for AHR designs", {
 
   ("Spending time" %in% colnames(summary(x, display_spending_time = TRUE)))
   ("Spending time" %in% colnames(summary(xint, display_spending_time = TRUE)))
+
+  (!"Spending time" %in% colnames(summary(x, display_spending_time = FALSE)))
+  (!"Spending time" %in% colnames(summary(xint, display_spending_time = FALSE)))
 })
