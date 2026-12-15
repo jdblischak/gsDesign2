@@ -355,7 +355,7 @@ gs_power_rd <- function(
     list(
       design = "rd",
       input = input,
-      bound = bound |> filter(!is.infinite(z)),
+      bound = bound,
       analysis = analysis
     ),
     class = "gs_design",

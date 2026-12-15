@@ -133,7 +133,7 @@ assert("Use default lower and lpar but set test_lower is FALSE", {
                     event = c(50, 100),
                     test_lower = FALSE)
 
-  (unique(x$bound$bound) %==% "upper")
+  (unique(x$bound$bound[is.finite(x$bound$z)]) %==% "upper")
 })
 
 assert("Use default lower, lpar and test_lower", {
@@ -198,5 +198,5 @@ assert("Final futility and efficacy bounds match with lower spending under beta-
   fa_efficacy_bound <- x$bound[x$bound$analysis == 3 & x$bound$bound == "upper", ]
   fa_futility_bound <- x$bound[x$bound$analysis == 3 & x$bound$bound == "lower", ]
   (fa_efficacy_bound$z == fa_futility_bound$z)
-  
+
 })

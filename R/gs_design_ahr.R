@@ -439,7 +439,7 @@ gs_design_ahr <- function(
       input = input,
       enroll_rate = enroll_rate_out,
       fail_rate = fail_rate,
-      bound = bound[is.finite(bound$z), ],
+      bound = bound,
       analysis = analysis
     ),
     class = "gs_design",

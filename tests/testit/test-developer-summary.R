@@ -262,3 +262,43 @@ assert("summary.gs_design() outputs spending time correctly", {
   x <- gs_design_ahr(info_frac = 1:3/3) |> summary(display_spending_time = FALSE)
   (!("Spending time" %in% names(x)))
 })
+
+assert("Skipped bounds are returned in bounds table but removed by summary methods", {
+  # ahr
+  x <- gs_design_ahr(
+    analysis_time = c(18, 36),
+    test_lower = c(TRUE, FALSE),
+    test_upper = c(FALSE, TRUE)
+  )
+  (nrow(x$bound) == 4)
+  xsum <- summary(x)
+  (nrow(xsum) == 2)
+
+  x <- gs_power_ahr(
+    test_lower = c(TRUE, TRUE, FALSE),
+    test_upper = c(FALSE, FALSE, TRUE),
+    lpar = list(sf = gsDesign::sfLDOF, total_spend = 0.1)
+  )
+  (nrow(x$bound) == 6)
+  xsum <- summary(x)
+  (nrow(xsum) == 3)
+
+  # wlr
+  x <- gs_design_wlr(
+    analysis_time = c(18, 36),
+    test_lower = c(TRUE, FALSE),
+    test_upper = c(FALSE, TRUE)
+  )
+  (nrow(x$bound) == 4)
+  xsum <- summary(x)
+  (nrow(xsum) == 2)
+
+  x <- gs_power_wlr(
+    test_lower = c(TRUE, TRUE, FALSE),
+    test_upper = c(FALSE, FALSE, TRUE),
+    lpar = list(sf = gsDesign::sfLDOF, total_spend = 0.1)
+  )
+  (nrow(x$bound) == 6)
+  xsum <- summary(x)
+  (nrow(xsum) == 3)
+})

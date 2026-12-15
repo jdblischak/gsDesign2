@@ -275,7 +275,7 @@ gs_design_rd <- function(p_c = tibble::tibble(stratum = "All", rate = .2),
     list(
       design = "rd",
       input = input,
-      bound = bound |> filter(!is.infinite(z)),
+      bound = bound,
       analysis = analysis
     ),
     class = "gs_design",

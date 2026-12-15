@@ -82,6 +82,9 @@ text_summary <- function(x, information = FALSE, time_unit = "months") {
   is_gs_design_rd <- attributes(x)$uninteger_is_from == "gs_design_rd"
   is_gs_power_rd <- attributes(x)$uninteger_is_from == "gs_power_rd"
 
+  # Remove skipped bounds
+  x_bound <- x$bound |> filter(!is.infinite(z))
+
   # ---------------------------------------- #
   # Check if it is two-sided design or not
   # ---------------------------------------- #
@@ -147,7 +150,7 @@ text_summary <- function(x, information = FALSE, time_unit = "months") {
   # ---------------------------------------- #
   # if it is a gs_design_ahr object...
   if (is_gs_design_ahr) {
-    out <- paste(out, 100 * round(x$bound$probability[x$bound$bound == "upper" & x$bound$analysis == n_analysis], 2), " percent power, ", 100 * x$input$alpha, " percent (1-sided) Type I error", sep = "")
+    out <- paste(out, 100 * round(x_bound$probability[x_bound$bound == "upper" & x_bound$analysis == n_analysis], 2), " percent power, ", 100 * x$input$alpha, " percent (1-sided) Type I error", sep = "")
   } else if (is_gs_power_ahr) {
     out <- paste(out, 100 * x$input$alpha, " percent (1-sided) Type I error", sep = "")
   }
@@ -179,7 +182,7 @@ text_summary <- function(x, information = FALSE, time_unit = "months") {
   } else if (is_gs_power_ahr) {
     out_end <- paste(" With ", temp,
                      ", the power is ",
-                     100 * round(x$bound$probability[x$bound$analysis == n_analysis & x$bound$bound == "upper"], 2),
+                     100 * round(x_bound$probability[x_bound$analysis == n_analysis & x_bound$bound == "upper"], 2),
                      " percent.", sep = "")
   }
   # ---------------------------------------- #
@@ -219,7 +222,7 @@ text_summary <- function(x, information = FALSE, time_unit = "months") {
   # ---------------------------------------- #
   # Add lower bounds derivation
   # ---------------------------------------- #
-  if (any(x$bound$bound == "lower") &&
+  if (any(x_bound$bound == "lower") &&
       !(identical(x$input$upper, gs_spending_bound) && identical(x$input$lower, gs_spending_bound) &&
         identical(x$input$upar, x$input$lpar) && x$input$binding && !x$input$h1_spending)) {
     lower_tested <- if (!all(x$input$test_lower)) {

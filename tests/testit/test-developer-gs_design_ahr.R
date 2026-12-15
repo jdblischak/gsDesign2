@@ -283,7 +283,7 @@ assert("Pre-specified spending time", {
                      lpar = rep(-Inf, 3))
 
   expected <- c(12, 24, 36) / 36
-  (x$bound$spending_time %==% expected)
+  (x$bound$spending_time[x$bound$bound == "upper"] %==% expected)
 
   # two-sided design
   x <- gs_design_ahr(alpha = 0.025,
@@ -310,7 +310,7 @@ assert("Spending time when the analyses are driven by information fraction", {
                      lower = gs_b,
                      lpar = rep(-Inf, 3))
 
-  (all.equal(x$bound$spending_time, 1:3/3))
+  (all.equal(x$bound$spending_time[x$bound$bound == "upper"], 1:3/3))
 
   # two-sided design with futility bound spending under H1
   x <- gs_design_ahr(alpha = 0.025,
@@ -356,7 +356,7 @@ assert("Spending time when some analyses are skipped", {
 
   (all.equal(filter(x$bound, bound == "upper")$spending_time, 1:3/3))
   expected <- x$analysis$info[2:3] / max(x$analysis$info)
-  (filter(x$bound, bound == "lower")$spending_time %==% expected)
+  (filter(x$bound, bound == "lower" & is.finite(z))$spending_time %==% expected)
 })
 
 assert("Harm bound is not provided when it is a fixed design", {

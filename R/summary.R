@@ -21,6 +21,8 @@
 #' @param object A design object returned by fixed_design_xxx() and gs_design_xxx().
 #' @param ... Additional parameters (not used).
 #'
+#' Any skipped bounds (with non-finite values of `z`) are removed from the output.
+#'
 #' @return A summary table (data frame).
 #'
 #' @export
@@ -263,7 +265,7 @@ summary.gs_design <- function(object,
                               display_spending_time = FALSE,
                               ...) {
   x <- object
-  x_bound <- x$bound
+  x_bound <- x$bound |> filter(!is.infinite(z))
   x_analysis <- x$analysis
   method <- x$design
 

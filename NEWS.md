@@ -1,3 +1,7 @@
+# Development
+
+- All design and power functions now return skipped bounds as `-Inf` or `Inf` in the bounds table. Summary methods like `summary.gs_design()` and `gs_bound_summary()` remove the skipped bounds.
+
 # gsDesign2 1.3.0
 
 - `gs_power_ahr()` now calculates the spending time as `gs_design_ahr()` does and returns it in the column `spending_time` in the bounds table. Furthermore, `to_integer()` no longer removes the column `spending_time` from the bounds table (#688, thanks to @jdblischak).

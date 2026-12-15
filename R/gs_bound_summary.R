@@ -6,6 +6,9 @@
 #' @param alpha Vector of alpha values to compute additional efficacy columns.
 #' @inheritParams gsDesign::gsBoundSummary
 #'
+#' @details
+#' Any skipped bounds (with non-finite values of `z`) are removed from the output.
+#'
 #' @return A data frame
 #'
 #' @seealso [gsDesign::gsBoundSummary()]
@@ -75,7 +78,7 @@ gs_bound_summary_single <- function(x, col_efficacy_name = "Efficacy", digits,
                                     ddigits, tdigits, timename) {
   # Input
   analysis <- x$analysis
-  bound <- x$bound
+  bound <- x$bound |> filter(!is.infinite(z))
   final <- max(analysis$analysis)
 
   # Output

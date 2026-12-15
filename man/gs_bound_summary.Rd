@@ -35,6 +35,9 @@ A data frame
 \description{
 Summarizes the efficacy, futility, and harm bounds for each analysis.
 }
+\details{
+Any skipped bounds (with non-finite values of \code{z}) are removed from the output.
+}
 \examples{
 library(gsDesign2)
 

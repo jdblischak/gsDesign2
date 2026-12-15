@@ -91,8 +91,11 @@ assert("Check using gs_info_wlr and gs_power_npe", {
   (all.equal(as.numeric(gspow$analysis$time), fh01$time, tolerance = 0.0001))
   (all.equal(as.numeric(gspow$analysis$event), fh01$event, tolerance = 1))
 
-  tt <- gspow$bounds |> dplyr::arrange(analysis, bound)
+  tt <- gspow$bounds |>
+    dplyr::filter(is.finite(z)) |>
+    dplyr::arrange(analysis, bound)
   tt1 <- npe |>
+    dplyr::filter(is.finite(z)) |>
     dplyr::arrange(analysis, bound) |>
     dplyr::filter(z > -999999)
   (as.numeric(tt$z) %==% as.numeric(tt1$z))

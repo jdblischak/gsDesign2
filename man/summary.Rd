@@ -21,7 +21,9 @@
 \arguments{
 \item{object}{A design object returned by fixed_design_xxx() and gs_design_xxx().}
 
-\item{...}{Additional parameters (not used).}
+\item{...}{Additional parameters (not used).
+
+Any skipped bounds (with non-finite values of \code{z}) are removed from the output.}
 
 \item{analysis_vars}{The variables to be put at the summary header of each analysis.}
 

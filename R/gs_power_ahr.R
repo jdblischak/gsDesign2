@@ -373,7 +373,7 @@ gs_power_ahr <- function(
       input = input,
       enroll_rate = enroll_rate,
       fail_rate = fail_rate,
-      bound = bound |> filter(!is.infinite(z)),
+      bound = bound,
       analysis = analysis
     ),
     class = "gs_design",

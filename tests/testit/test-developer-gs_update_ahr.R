@@ -29,16 +29,12 @@ assert("the updated design has the requested number of analyses", {
   (!"n" %in% names(xu$analysis))
 })
 
-assert("efficacy is not reported where test_upper is FALSE", {
-  (!any(xu$bound$bound == "upper" & xu$bound$analysis == 1))
+assert("efficacy is reported as Inf where test_upper is FALSE", {
+  (xu$bound$z[xu$bound$bound == "upper" & xu$bound$analysis == 1] == Inf)
 })
 
-assert("futility is not reported where test_lower is FALSE", {
-  (!any(xu$bound$bound == "lower" & xu$bound$analysis == 3))
-})
-
-assert("no infinite (untested) bounds are reported", {
-  (is.finite(xu$bound$z))
+assert("futility is reported as -Inf where test_lower is FALSE", {
+  (xu$bound$z[xu$bound$bound == "lower" & xu$bound$analysis == 3] == -Inf)
 })
 
 # ---- Decrease the number of analyses from 2 to 1 ---------------------------
@@ -127,7 +123,7 @@ assert("Increase the number of analyses from 3 to 4", {
   # the updated design has the requested number of analyses
   (nrow(xu$analysis) %==% 4L)
   # the efficacy bounds match gs_power_ahr
-  (all.equal(xp$bound$z, xu$bound$z, tolerance = 1e-7, scale = 1))
+  (all.equal(xp$bound$z[xp$bound$bound == "upper"], xu$bound$z[xu$bound$bound == "upper"], tolerance = 1e-7, scale = 1))
 })
 
 assert("Decrease the number of analyses from 3 to 2", {
@@ -152,7 +148,7 @@ assert("Decrease the number of analyses from 3 to 2", {
   # the updated design has the requested number of analyses
   (nrow(xu$analysis) %==% 2L)
   # the efficacy bounds match gs_power_ahr
-  (all.equal(xp$bound$z, xu$bound$z, tolerance = 1e-7, scale = 1))
+  (all.equal(xp$bound$z[xp$bound$bound == "upper"], xu$bound$z[xu$bound$bound == "upper"], tolerance = 1e-7, scale = 1))
 })
 
 
@@ -218,7 +214,7 @@ assert("Increase the number of analyses from 3 to 4", {
              xu$bound$z[which(xu$bound$bound == "upper")],
              tolerance = 1e-7, scale = 1))
   # the updated futility bounds remain unchanged
-  (xu$bound$z[which(xu$bound$bound == "lower")] %==% -2)
+  (xu$bound$z[xu$bound$bound == "lower" & xu$bound$analysis == 1] %==% -2)
 })
 
 assert("Decrease the number of analyses from 3 to 2", {
@@ -246,7 +242,7 @@ assert("Decrease the number of analyses from 3 to 2", {
              xu$bound$z[which(xu$bound$bound == "upper")],
              tolerance = 1e-7, scale = 1))
   # the updated futility bounds remain unchanged
-  (xu$bound$z[which(xu$bound$bound == "lower")] %==% -2)
+  (xu$bound$z[xu$bound$bound == "lower" & xu$bound$analysis == 1] %==% -2)
 })
 
 # --------------------- Example 4 ----------------------------------------- #
@@ -274,7 +270,7 @@ xu <- gs_update_ahr(x = x, ustime = ustime, lstime = NULL, event_tbl = event_tbl
                     test_upper = NULL, test_lower = NULL)
 
 assert("The futility bounds remain unchanged", {
-  (xu$bound$z[which(xu$bound$bound == "lower")] %==% -2)
+  (xu$bound$z[xu$bound$bound == "lower" & xu$bound$analysis == 1] %==% -2)
 })
 
 assert("The efficacy bound at IA1 remain unchanged", {

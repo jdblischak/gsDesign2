@@ -305,7 +305,7 @@ gs_design_wlr <- function(
       input = input,
       enroll_rate = enroll_rate |> mutate(rate = rate * inflac_fct),
       fail_rate = fail_rate,
-      bounds = bounds |> filter(!is.infinite(z)),
+      bounds = bounds,
       analysis = analysis
     ),
     class = "gs_design",
