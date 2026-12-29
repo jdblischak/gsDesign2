@@ -59,13 +59,14 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_gsDesign2_gridpts_rcpp", (DL_FUNC) &_gsDesign2_gridpts_rcpp, 4},
-    {"_gsDesign2_h1_rcpp", (DL_FUNC) &_gsDesign2_h1_rcpp, 5},
-    {"_gsDesign2_hupdate_rcpp", (DL_FUNC) &_gsDesign2_hupdate_rcpp, 8},
+    {"_gsDesign2_gridpts_rcpp", (DL_FUNC) (RCPP_FUNC) &_gsDesign2_gridpts_rcpp, 4},
+    {"_gsDesign2_h1_rcpp", (DL_FUNC) (RCPP_FUNC) &_gsDesign2_h1_rcpp, 5},
+    {"_gsDesign2_hupdate_rcpp", (DL_FUNC) (RCPP_FUNC) &_gsDesign2_hupdate_rcpp, 8},
     {NULL, NULL, 0}
 };
 
 RcppExport void R_init_gsDesign2(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
+    R_forceSymbols(dll, TRUE);
 }
